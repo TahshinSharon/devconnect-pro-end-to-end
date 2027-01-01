@@ -7,8 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://cloudconnect:cloudconnect123@postgres:5432/cloudconnect")
-JWT_SECRET = os.getenv("JWT_SECRET", "change-this-local-secret")
+DATABASE_URL = os.environ["DATABASE_URL"]
+JWT_SECRET = os.environ["JWT_SECRET"]
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 JWT_EXPIRES_MINUTES = int(os.getenv("JWT_EXPIRES_MINUTES", "10080"))
 DB_INIT_LOCK_ID = int(os.getenv("DB_INIT_LOCK_ID", "987654321"))

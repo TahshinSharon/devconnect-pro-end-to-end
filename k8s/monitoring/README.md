@@ -10,6 +10,7 @@ This folder contains values/manifests for:
 Install with:
 
 ```bash
+export GRAFANA_ADMIN_PASSWORD='<choose-a-password>'
 ./scripts/04-install-monitoring.sh
 ```
 
@@ -22,5 +23,5 @@ kubectl -n monitoring port-forward svc/kube-prometheus-stack-grafana 3001:80
 Default demo login:
 
 ```text
-admin / admin123
+admin / the GRAFANA_ADMIN_PASSWORD you set when installing
 ```
