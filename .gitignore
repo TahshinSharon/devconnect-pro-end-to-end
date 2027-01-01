@@ -6,3 +6,7 @@ terraform/terraform.tfstate.backup
 *.tfstate
 *.tfstate.backup
 .terraform/
+
+# Secrets
+.env
+k8s/base/11-secret.yaml

@@ -9,6 +9,13 @@ if [[ -z "$REPO_URL" ]]; then
   exit 1
 fi
 
+if [[ ! -f k8s/base/11-secret.yaml ]]; then
+  echo "Copy k8s/base/11-secret.example.yaml to k8s/base/11-secret.yaml and set your own values first."
+  exit 1
+fi
+kubectl apply -f k8s/base/00-namespace.yaml
+kubectl apply -f k8s/base/11-secret.yaml
+
 TMP_FILE="/tmp/devconnect-argocd-application.yaml"
 cp k8s/argocd/devconnect-application.yaml "$TMP_FILE"
 sed -i "s#https://github.com/YOUR_GITHUB_ORG/YOUR_REPO.git#${REPO_URL}#g" "$TMP_FILE"

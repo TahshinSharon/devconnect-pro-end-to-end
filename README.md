@@ -369,6 +369,7 @@ From the project root:
 
 ```bash
 cp .env.example .env
+# Edit .env and set your own POSTGRES_PASSWORD, DATABASE_URL, and JWT_SECRET
 docker compose up --build -d
 ```
 
@@ -554,7 +555,7 @@ Important Gmail setup notes:
 Important:
 
 - Do not commit tokens, passwords, or SMTP credentials into Git.
-- The demo Kubernetes secret is for lab use. Replace it with a safer secret management approach for real production.
+- No passwords are stored in this repository. Before bootstrapping, copy `k8s/base/11-secret.example.yaml` to `k8s/base/11-secret.yaml` and set your own values. Git ignores that file, and the bootstrap script applies it. Use a dedicated secret manager for real production.
 
 ---
 
@@ -864,6 +865,7 @@ Then run the `kubectl port-forward` command on EC2.
 Run:
 
 ```bash
+export GRAFANA_ADMIN_PASSWORD='<choose-a-password>'
 ./scripts/04-install-monitoring.sh
 ```
 
@@ -902,7 +904,7 @@ http://localhost:3001
 Demo login:
 
 ```text
-admin / admin123
+admin / the GRAFANA_ADMIN_PASSWORD you set when installing
 ```
 
 Access Prometheus:
